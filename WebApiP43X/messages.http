@@ -1,0 +1,60 @@
+@host=https://localhost:7109
+
+
+###GET /api/messages      - перегляд усіх
+GET {{host}}/api/messages
+
+
+###GET /api/messages/{id:int} - перегляд одного
+GET {{host}}/api/messages/1
+
+###POST /api/messages - додавання
+POST {{host}}/api/messages
+Content-Type: application/json
+
+{
+  "from": "test@test.com",
+  "text": "Hello, this is a test message"
+}
+
+
+###  
+###POST /api/messages - додавання
+POST {{host}}/api/messages
+Content-Type: application/json
+
+{
+  "from": "test@test.com",
+  "text": ""
+}
+
+###POST /api/messages - додавання
+POST {{host}}/api/messages
+Content-Type: application/json
+
+{
+  "from": "hello@world.com",
+  "text": "Bye, this is a test message from world"
+}
+
+###DELETE /api/messages/{id:int} - видалення одного
+DELETE {{host}}/api/messages/1
+
+
+### 
+GET {{host}}/api/messages/from/hello@world.com
+
+
+###
+GET {{host}}/api/messages/filter?from=hello@world.com&date=2026-11-29
+
+
+###
+GET {{host}}/api/messages/filter?from=test@test.com&date=2026-11-29
+
+###
+GET {{host}}/api/messages/filter?from=hello@world.com&date=2026-11-28
+
+
+###
+GET {{host}}/api/messages/filter?text=bye
