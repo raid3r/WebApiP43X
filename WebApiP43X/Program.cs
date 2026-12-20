@@ -1,9 +1,22 @@
 using WebApiP43X.Models;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
+builder.Services.AddDbContext<ApiDbContext>(options =>
+{
+    options.UseSqlite(builder.Configuration.GetConnectionString("DefaultConnection"));
+});
+
+
 builder.Services.AddAutoMapper(o => { }, typeof(Program));
+
+/*
+Singleton - створюється один раз на весь час життя програми
+Scoped - створюється один раз на час життя запиту
+Transient - створюється кожного разу при запиті
+ */ 
 
 
 builder.Services.AddControllers();
@@ -11,6 +24,14 @@ builder.Services.AddControllers();
 builder.Services.AddOpenApi();
 
 var app = builder.Build();
+
+
+
+//using var scope = app.Services.CreateScope();
+//using var dbContext = scope.ServiceProvider.GetRequiredService<ApiDbContext>();
+//// забезпечуємо створення бази даних
+//await dbContext.Database.EnsureCreatedAsync();
+
 
 app.MapControllers();
 
@@ -32,6 +53,8 @@ DELETE /api/messages/{id:int} - видалення одного
   
  * 
  */
+
+
 
 
 
@@ -96,5 +119,26 @@ DTO вхідний -> модель бази даних -> DTO вихідний
                 dateTime            accepted_date
                 					accepted_time
                 ....                ...
+
+
+---
+
+Додати модель отримувача/відправника до проєкту, переробити модель повідомлення на використання цього классу
+Створити необхдні вхідні та вихідні DTO моделі
+
+Додати AutoMapper пакет до проєкту
+додати профілі перетворень моделей в DTO і навпаки
+використати цей функціонал в своєму проєкті
+
+переробити запити тестування у файлі http під нову структуру моделей та продементсрувати роботу
+
+
+---
+
+версія 10.0.16
+Microsoft.EntityFrameworkCore.Tools
+Microsoft.EntityFrameworkCore.Design
+Microsoft.EntityFrameworkCore.Sqlite
+
 
  */

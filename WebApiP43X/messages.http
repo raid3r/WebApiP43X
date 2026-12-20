@@ -13,8 +13,17 @@ POST {{host}}/api/messages
 Content-Type: application/json
 
 {
-  "from": "test@test.com",
-  "text": "Hello, this is a test message"
+  "from": {
+    "email": "sender@test.com",
+    "firstName": "John",
+    "lastName": "Doe"
+  },
+  "to": {
+    "email": "recipient2@test.com",
+    "firstName": "Bob",
+    "lastName": "Smith"
+  },
+  "text": "Hello, this is a second test message"
 }
 
 
@@ -42,11 +51,11 @@ DELETE {{host}}/api/messages/1
 
 
 ### 
-GET {{host}}/api/messages/from/hello@world.com
+GET {{host}}/api/messages/from/sender@test.com
 
 
 ###
-GET {{host}}/api/messages/filter?from=hello@world.com&date=2026-11-29
+GET {{host}}/api/messages/filter?from=sender@test.com&to=recipient2@test.com
 
 
 ###
